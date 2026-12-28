@@ -249,7 +249,7 @@ export function useNavigasyon(profil) {
     const siradaki = aktif.tarifler.find((t) => !t.soylendi && t.tip !== 'vardiniz' && t.yol >= iz.yol - 5);
     if (siradaki && siradaki.yol - iz.yol <= UYARI_MESAFESI) {
       siradaki.soylendi = true;
-      titret(TITRESIM[siradaki.tip] || TITRESIM.duzDevam);
+      titret(TITRESIM[siradaki.tip]); // düz devamda titreşim yok
       konus(siradaki.metin);
     }
     const sonra = aktif.tarifler.find((t) => !t.soylendi && t.yol > iz.yol);
