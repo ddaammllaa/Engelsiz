@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "Engelsiz Navigasyon",
+    "slug": "engelsiz-navigasyon",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.crazyerdal.engelsiznavigasyon",
+      "permissions": [
+        "VIBRATE",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Engelsiz Navigasyon, size yol tarifi verebilmek için konumunuzu kullanır."
+        }
+      ]
+    ],
+    "scheme": "engelsiznavigasyon",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "70f94f7f-1ec0-430b-9334-3cc34f2fcb7e"
+      }
+    },
+    "owner": "damlabdurrezzak",
+    "updates": {
+      "url": "https://u.expo.dev/70f94f7f-1ec0-430b-9334-3cc34f2fcb7e"
+    },
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "runtimeVersion": {
+      "policy": "appVersion"
+    }
+  }
+}
