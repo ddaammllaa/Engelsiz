@@ -14,7 +14,6 @@
 // Artık yalnızca birinci yöntem (Vibration) kullanılıyor.
 
 import { Vibration } from 'react-native';
-import * as Haptics from 'expo-haptics';
 
 // Desen şöyle okunur: [bekle, titret, bekle, titret, ...]  (sayılar milisaniye: 1000 = 1 saniye)
 export const TITRESIM = {
@@ -31,17 +30,4 @@ const SONDAKI_SESSIZLIK = 1000;
 export function titret(desen) {
   if (!desen) return; // Titreşimi olmayan tarif (örneğin düz devam)
   Vibration.vibrate([...desen, SONDAKI_SESSIZLIK]);
-}
-
-// Sorun olursa sebebini bulmak için: her yöntemi tek başına, araya zaman koyarak dener.
-export function titresimTesti(konus) {
-  konus('Titreşim testi. Birinci yöntem.');
-  setTimeout(() => Vibration.vibrate(2000), 3000);
-  setTimeout(() => konus('İkinci yöntem.'), 6500);
-  setTimeout(() => titret(TITRESIM.solaDon), 8500);
-  setTimeout(() => konus('Üçüncü yöntem.'), 11000);
-  setTimeout(() => {
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
-  }, 13000);
-  setTimeout(() => konus('Test bitti. Hangi yöntemde titreşim hissettiniz?'), 15000);
 }
