@@ -10,6 +10,9 @@ import * as Updates from 'expo-updates';
 import SoruPenceresi from './SoruPenceresi';
 import { konus } from '../yardimcilar/ses';
 
+// Kullanıcı güncellemeyi kendisi kontrol ederse bu pencere susar; sonucu SurumBilgisi gösterir.
+export const otomatikBildirim = { kapali: false };
+
 export default function GuncellemeBildirimi() {
   const { isUpdatePending } = Updates.useUpdates(); // true: yeni sürüm indirildi, uygulanmayı bekliyor
   const [soru, setSoru] = useState(null);
@@ -27,6 +30,7 @@ export default function GuncellemeBildirimi() {
     if (__DEV__ || !isUpdatePending) return undefined;
     // Açılış ekranlarının konuşması bitsin diye biraz bekliyoruz.
     const sayac = setTimeout(() => {
+      if (otomatikBildirim.kapali) return;
       konus('Yeni güncelleme hazır. Yüklemek için büyük mavi kutuya dokunun.');
       setSoru({
         baslik: '🔄 Yeni güncelleme hazır',

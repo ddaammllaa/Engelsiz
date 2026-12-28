@@ -1,82 +1,70 @@
-// Bu dosya Claude (Anthropic, Claude Sonnet 5.5) yardımıyla yazılmıştır. Tarih: 28 Aralık 2026
+// Bu dosya Claude (Anthropic) yardımıyla yazılmıştır.
+// İlk hâli: 28 Aralık 2026, Claude Sonnet 5.5 · Güncelleme: 28 Aralık 2026, Claude Opus 5.6
 //
 // SÜRÜM BİLGİSİ
-// Telefondaki uygulamanın hangi güncellemede olduğunu gösterir ve "Güncellemeleri kontrol et" düğmesi verir.
-// Böylece bir güncelleme yayınladığımızda telefona gelip gelmediğini görebiliriz. (Bizim isteğimiz)
-// Her yeni güncellemede SURUM_NOTU satırını değiştiriyoruz; ekranda bu satırı görüyorsak güncelleme gelmiştir.
+// Telefondaki uygulamanın sürüm numarasını gösterir ve "Güncellemeleri kontrol et" düğmesi verir.
+// Sonuç, gözden kaçmasın diye büyük bir pencerede yazılır ve sesli okunur. (Bizim isteğimiz)
 
 import { useState } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import * as Updates from 'expo-updates';
 import { RENKLER } from '../renkler';
+import { SURUM, SURUM_NOTU } from '../ayarlar/surum';
 import { konus } from '../yardimcilar/ses';
-
-export const SURUM_NOTU = 'Güncelleme 2: titreşim düzeltildi, yeni titreşim dili';
+import { otomatikBildirim } from './GuncellemeBildirimi';
+import SoruPenceresi from './SoruPenceresi';
 
 export default function SurumBilgisi() {
-  const { currentlyRunning, isUpdatePending } = Updates.useUpdates();
-  const [sonuc, setSonuc] = useState('');
+  const [soru, setSoru] = useState(null);
   const [mesgul, setMesgul] = useState(false);
 
-  // Güncelleme sistemi Expo Go'da ve geliştirme sırasında kapalıdır.
-  const kapali = __DEV__ || !Updates.isEnabled;
-  const tarih = currentlyRunning.createdAt ? currentlyRunning.createdAt.toLocaleString('tr-TR') : '';
+  function goster(baslik, metin, dugmeler) {
+    konus(`${baslik}. ${metin}`);
+    setSoru({ baslik, metin, dugmeler });
+  }
 
   async function kontrolEt() {
+    // Güncelleme sistemi Expo Go'da ve geliştirme sırasında kapalıdır.
+    if (__DEV__ || !Updates.isEnabled) {
+      goster('Kontrol edilemiyor', 'Güncellemeler yalnızca telefona kurulan uygulamada çalışır.');
+      return;
+    }
     setMesgul(true);
-    setSonuc('Kontrol ediliyor...');
+    otomatikBildirim.kapali = true; // Aynı anda iki güncelleme penceresi açılmasın.
     try {
       const kontrol = await Updates.checkForUpdateAsync();
-      if (!kontrol.isAvailable) {
-        setSonuc('Uygulamanız güncel. Yeni güncelleme yok.');
-      } else {
-        setSonuc('Yeni güncelleme bulundu, indiriliyor...');
+      if (kontrol.isAvailable) {
         await Updates.fetchUpdateAsync();
-        setSonuc('Güncelleme indirildi. Uygulamayı yenilemek için aşağıdaki düğmeye basın.');
-        konus('Yeni güncelleme indirildi.');
+        goster('🔄 Yeni sürüm hazır', 'Yeni sürüm indirildi. Yüklemek için mavi kutuya dokunun.', [
+          { text: 'Şimdi yükle', onPress: () => Updates.reloadAsync().catch(() => {}) },
+          { text: 'Sonra', style: 'cancel' },
+        ]);
+      } else {
+        goster('✅ Uygulamanız güncel', `En güncel sürümü kullanıyorsunuz. Sürüm ${SURUM}.`);
       }
     } catch (hata) {
-      setSonuc('Kontrol edilemedi. İnternet bağlantınızı kontrol edin.');
+      goster('Kontrol edilemedi', 'İnternet bağlantınızı kontrol edip yeniden deneyin.');
     }
     setMesgul(false);
   }
 
   return (
-    <View style={stil.kutu} accessible accessibilityLabel="Sürüm bilgisi">
-      <Text style={stil.baslik}>Sürüm bilgisi</Text>
-      <Text style={stil.satir}>Not: {SURUM_NOTU}</Text>
-      <Text style={stil.satir}>Uygulama sürümü: {Updates.runtimeVersion || '—'}</Text>
-      {kapali ? (
-        <Text style={stil.satir}>Güncelleme sistemi bu çalıştırmada kapalı (Expo Go ya da geliştirme).</Text>
-      ) : (
-        <>
-          <Text style={stil.satir}>Kanal: {Updates.channel || '—'}</Text>
-          <Text style={stil.satir}>
-            {currentlyRunning.isEmbeddedLaunch
-              ? 'Şu an: kurulum dosyasındaki ilk sürüm (hiç güncelleme alınmamış).'
-              : `Şu an: güncelleme ${String(currentlyRunning.updateId).slice(0, 8)}, ${tarih}`}
-          </Text>
-          <Pressable style={[stil.dugme, mesgul && { opacity: 0.5 }]} onPress={kontrolEt} disabled={mesgul} accessibilityRole="button">
-            <Text style={stil.dugmeYazi}>Güncellemeleri kontrol et</Text>
-          </Pressable>
-          {isUpdatePending && (
-            <Pressable style={[stil.dugme, stil.yukle]} onPress={() => Updates.reloadAsync().catch(() => {})} accessibilityRole="button">
-              <Text style={stil.dugmeYazi}>İndirilen güncellemeyi şimdi yükle</Text>
-            </Pressable>
-          )}
-          {sonuc !== '' && <Text style={stil.sonuc}>{sonuc}</Text>}
-        </>
-      )}
+    <View style={stil.kutu}>
+      <Text style={stil.baslik}>Sürüm {SURUM}</Text>
+      <Text style={stil.satir}>{SURUM_NOTU}</Text>
+      <Pressable style={[stil.dugme, mesgul && stil.soluk]} onPress={kontrolEt} disabled={mesgul} accessibilityRole="button">
+        <Text style={stil.dugmeYazi}>{mesgul ? 'Kontrol ediliyor...' : 'Güncellemeleri kontrol et'}</Text>
+      </Pressable>
+      <SoruPenceresi soru={soru} onKapat={() => setSoru(null)} />
     </View>
   );
 }
 
 const stil = StyleSheet.create({
   kutu: { borderWidth: 2, borderColor: RENKLER.ana, borderRadius: 12, padding: 14, gap: 8, marginTop: 10 },
-  baslik: { fontSize: 20, fontWeight: 'bold', color: RENKLER.yazi },
+  baslik: { fontSize: 22, fontWeight: 'bold', color: RENKLER.yazi },
   satir: { fontSize: 16, color: RENKLER.yazi },
   dugme: { backgroundColor: RENKLER.ana, borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
-  yukle: { backgroundColor: RENKLER.uyari },
+  soluk: { opacity: 0.5 },
   dugmeYazi: { color: RENKLER.anaYazi, fontSize: 18, fontWeight: 'bold', textAlign: 'center' },
-  sonuc: { fontSize: 17, fontWeight: 'bold', color: RENKLER.yazi },
 });
