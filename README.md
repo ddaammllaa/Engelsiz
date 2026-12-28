@@ -51,7 +51,7 @@ Kurulabilir Android dosyası (APK) Expo'nun derleme hizmetiyle oluşturulur. Aya
 
 ## Yapay zekâ kullanımı
 
-Kodlar Claude (Anthropic) yardımıyla yazılmıştır: ilk iskelet Claude Opus 5.5 ile (1 Kasım 2026), sonraki bölümler Claude Sonnet 5.5 ile (Aralık 2026). Fikirler, kararlar ve denemeler ekibe aittir.
+Kodlar Claude (Anthropic) yardımıyla yazılmıştır: ilk iskelet Claude Opus 5.5 ile (1 Kasım 2026), sonraki bölümler Claude Sonnet 5.5 ile (Aralık 2026), titreşim düzeltmesi Claude Opus 5.6 ile (28 Aralık 2026). Fikirler, kararlar ve denemeler ekibe aittir.
 
 ## Durum ve sınırlar
 
