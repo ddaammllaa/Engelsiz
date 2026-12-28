@@ -5,5 +5,5 @@
 // DİKKAT: app.json içindeki "version" güncellemelerde DEĞİŞTİRİLMEZ. O sayı kurulum dosyasına (APK) aittir;
 // değişirse telefondaki uygulama yeni güncellemeleri almaz. Yalnızca yeni APK yapılırken değişir.
 
-export const SURUM = '1.0.3';
-export const SURUM_NOTU = 'Sürüm numarası ve titreşim denemesi eklendi.';
+export const SURUM = '1.0.4';
+export const SURUM_NOTU = 'Titreşim ayarı için hatırlatma eklendi.';

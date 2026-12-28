@@ -7,7 +7,7 @@
 // SURUM: Listeyi değiştirirsek bu sayıyı 1 artırıyoruz. Böylece daha önce onay vermiş kullanıcılara
 // yeni liste tekrar gösterilir ve tekrar onay istenir.
 
-export const SINIRLAR_SURUM = 3;
+export const SINIRLAR_SURUM = 4;
 
 export const SINIRLAR = [
   'Konum tam doğru değildir. Telefonun konumu 5-15 metre şaşabilir. Yüksek binaların arasında daha çok şaşabilir.',
@@ -19,5 +19,6 @@ export const SINIRLAR = [
   'Kullanıcıların eklediği merdiven ve rampa bilgileri yanlış olabilir.',
   'Yön tarifi için uygulama açık ve ekran açık kalmalıdır.',
   'İnternet ve konum izni gerekir.',
+  'Titreşim için telefonun ayarlarında dokunsal geri bildirim (dokunma titreşimi) açık olmalıdır. Kapalıysa uygulama titreşim veremez.',
   'Sürekli konum takibi telefonun pilini daha hızlı bitirir.',
 ];
