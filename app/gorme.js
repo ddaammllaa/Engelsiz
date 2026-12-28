@@ -1,5 +1,5 @@
 // Bu dosya Claude (Anthropic) yardımıyla yazılmıştır.
-// İlk hâli: 1 Kasım 2026, Claude Opus 5.5 · Güncelleme: 13 Aralık 2026, Claude Sonnet 5.5
+// İlk hâli: 1 Kasım 2026, Claude Opus 5.5 · Güncelleme: 13 Aralık 2026, Claude Sonnet 5.5 · 28 Aralık 2026, Claude Opus 5.6
 //
 // 4. EKRAN: GÖRME ENGELLİ MODU
 // Ekrana bakmadan kullanılsın diye ekran 3 BÜYÜK düğmeye bölündü:
@@ -58,7 +58,7 @@ export default function GormeEngelliModu() {
   }
 
   function nereyeGidecegim() {
-    titret(TITRESIM.duzDevam);
+    titret(TITRESIM.dokunma);
     if (nav.etkin) {
       nav.bitir();
       return;
@@ -84,17 +84,16 @@ export default function GormeEngelliModu() {
   // Titreşim dilini tanıtır. Önce sesle adını söyler, sonra o titreşimi yapar.
   function titresimleriTanit() {
     const sira = [
-      ['Düz devam.', TITRESIM.duzDevam],
       ['Sağa dön.', TITRESIM.sagaDon],
       ['Sola dön.', TITRESIM.solaDon],
-      ['Dur.', TITRESIM.dur],
+      ['Dur ve dinle.', TITRESIM.dur],
     ];
-    konus('Titreşim dili. Önce adını söyleyeceğim, sonra telefon titreyecek.');
+    konus('Titreşim dili. Önce adını söyleyeceğim, sonra telefon titreyecek. Düz devam ederken titreşim olmaz.');
     sira.forEach(([ad, desen], i) => {
       setTimeout(() => {
         konus(ad);
         setTimeout(() => titret(desen), 1300);
-      }, 4000 + i * 4500);
+      }, 7500 + i * 4500);
     });
   }
 

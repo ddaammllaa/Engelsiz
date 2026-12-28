@@ -8,6 +8,7 @@ import { ScrollView, Text, View, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import UstCubuk from '../src/bilesenler/UstCubuk';
+import SurumBilgisi from '../src/bilesenler/SurumBilgisi';
 import { RENKLER } from '../src/renkler';
 import { SINIRLAR } from '../src/ayarlar/sinirlar';
 
@@ -29,6 +30,7 @@ export default function Sinirlar() {
           <Text style={stil.yazi}>{madde}</Text>
         </View>
       ))}
+      <SurumBilgisi />
     </ScrollView>
     </SafeAreaView>
   );
