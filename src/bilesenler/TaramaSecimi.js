@@ -56,7 +56,7 @@ export default function TaramaSecimi({ acik, secenekler, onSec, onKapat, giris =
   }, [acik, sira]);
 
   function sec() {
-    titret(TITRESIM.duzDevam);
+    titret(TITRESIM.dokunma);
     sus();
     if (secenek.kod) onSec(secenek.kod);
     else {
