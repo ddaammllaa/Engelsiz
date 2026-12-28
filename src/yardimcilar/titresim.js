@@ -23,11 +23,9 @@ export const TITRESIM = {
   dokunma: [0, 100], // Ekrana dokunuşun alındığını belli eder, yön anlamı yoktur.
 };
 
-// Android çok kısa titreşimleri "dokunma titreşimi" sayabilir ve o ayar kapalıysa çalıştırmayabilir.
-// Yön uyarısı kaybolmasın diye desenin sonuna 1 saniyelik sessiz bir bölüm ekliyoruz.
-const SONDAKI_SESSIZLIK = 1000;
-
+// DİKKAT: Telefonun "dokunsal geri bildirim" ayarı kapalıysa Android bu titreşimleri çalıştırmaz.
+// (28 Aralık 2026'da iki telefonda denedik.) Bu yüzden Titreşimler düğmesi kullanıcıya ayarı hatırlatır.
 export function titret(desen) {
   if (!desen) return; // Titreşimi olmayan tarif (örneğin düz devam)
-  Vibration.vibrate([...desen, SONDAKI_SESSIZLIK]);
+  Vibration.vibrate(desen);
 }
