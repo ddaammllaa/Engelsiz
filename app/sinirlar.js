@@ -9,7 +9,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import UstCubuk from '../src/bilesenler/UstCubuk';
 import SurumBilgisi from '../src/bilesenler/SurumBilgisi';
-import TitresimDenemesi from '../src/bilesenler/TitresimDenemesi';
 import { RENKLER } from '../src/renkler';
 import { SINIRLAR } from '../src/ayarlar/sinirlar';
 
@@ -32,7 +31,6 @@ export default function Sinirlar() {
         </View>
       ))}
       <SurumBilgisi />
-      <TitresimDenemesi />
     </ScrollView>
     </SafeAreaView>
   );

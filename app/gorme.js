@@ -95,6 +95,10 @@ export default function GormeEngelliModu() {
         setTimeout(() => titret(desen), 1300);
       }, 7500 + i * 4500);
     });
+    // Ayar kapalıyken Android titreşimi susturuyor; kullanıcı bunu başka türlü fark edemez.
+    setTimeout(() => {
+      konus('Titreşim hissetmediyseniz, telefonun ayarlarından dokunsal geri bildirimi açın.');
+    }, 7500 + sira.length * 4500);
   }
 
   async function profilDegistir() {
@@ -153,12 +157,11 @@ export default function GormeEngelliModu() {
   );
 }
 
-function KucukDugme({ yazi, onPress, onLongPress }) {
+function KucukDugme({ yazi, onPress }) {
   return (
     <Pressable
       style={stil.kucukDugme}
       onPress={onPress}
-      onLongPress={onLongPress}
       accessibilityRole="button"
       accessibilityLabel={yazi.replace('\n', ' ')}
     >
