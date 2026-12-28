@@ -1,10 +1,12 @@
-// Bu dosya Claude (Anthropic, Claude Sonnet 5.5) yardımıyla yazılmıştır. Tarih: 13 Aralık 2026
+// Bu dosya Claude (Anthropic) yardımıyla yazılmıştır.
+// İlk hâli: 13 Aralık 2026, Claude Sonnet 5.5 · Güncelleme: 29 Aralık 2026, Claude Opus 5.6
 //
 // ROTA DENEMESİ (bilgisayarda çalışır, telefonda değil)
 // Gerçek harita verisiyle her profil için rota hesaplar ve sonuçları yazar.
 // Başlangıç: pilot bölgenin ortası.
 
 import yollar from '../src/veri/yollar.json';
+import ornekler from './deneme-noktalari.json';
 import { agKur, rotaBul, ozellikleriUygula } from '../src/yardimcilar/rota';
 import { tarifleriCikar } from '../src/yardimcilar/tarif';
 import { enYakinlar, KATEGORILER } from '../src/yardimcilar/yerler';
@@ -38,8 +40,8 @@ const engel = [{ ...cizgideNokta(rota.noktalar, rota.mesafe / 2), tur: 'kazi' }]
 const yeni = rotaBul(ag, bas, hedef, 'gorme', engel);
 console.log('Yolun ortasına kazı konunca:', yeni ? `yeni rota ${yeni.mesafe} m` : 'YOL YOK');
 
-// Profiller gerçekten farklı yol seçiyor mu? Ağdaki yerlerden sabit aralıklarla nokta çiftleri alıp karşılaştır.
-const ornekler = ag.noktalar.filter((_, i) => i % 97 === 0);
+// Profiller gerçekten farklı yol seçiyor mu? Nokta çiftleri arasında karşılaştır.
+// Noktalar 13 Aralık 2026'daki denemeden sabitlendi; böylece eski ve yeni sonuçlar karşılaştırılabilir.
 let cift = 0, yayaMerdiven = 0, tekerlekliMerdiven = 0, farkli = 0, bulunamadi = 0, enBuyuk = null;
 for (let i = 0; i < ornekler.length; i++) {
   for (let j = i + 1; j < ornekler.length; j += 3) {
