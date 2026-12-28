@@ -19,7 +19,7 @@ import { RENKLER } from '../src/renkler';
 import { profiliSil } from '../src/yardimcilar/profilKaydi';
 import { konus } from '../src/yardimcilar/ses';
 import UstCubuk from '../src/bilesenler/UstCubuk';
-import { titret, TITRESIM, titresimTesti } from '../src/yardimcilar/titresim';
+import { titret, TITRESIM } from '../src/yardimcilar/titresim';
 import { konumumuAl, adresiBul } from '../src/yardimcilar/konum';
 import { useNavigasyon, bolgedeMi } from '../src/yardimcilar/useNavigasyon';
 import { KATEGORILER } from '../src/yardimcilar/yerler';
@@ -108,8 +108,7 @@ export default function GormeEngelliModu() {
       {/* Üst satır: köşelerde Yardım iste ve Tekrar et, ortada küçük yardımcı düğmeler */}
       <View style={stil.ustSatir}>
         <UstCubuk>
-          {/* Uzun basınca titreşim testi (geliştirme için) */}
-          <KucukDugme yazi="Titreşimler" onPress={titresimleriTanit} onLongPress={() => titresimTesti(konus)} />
+          <KucukDugme yazi="Titreşimler" onPress={titresimleriTanit} />
           {nav.etkin && (
             <KucukDugme yazi={nav.prova ? 'Provayı durdur' : 'Prova'} onPress={() => nav.setProva(!nav.prova)} />
           )}
